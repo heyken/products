@@ -465,27 +465,27 @@ a:hover { text-decoration: underline; }
   align-items: center;
   gap: 12px;
   padding: 15px 18px;
-  background: #fff4e8;
-  border: 1px solid #efd7bd;
+  background: #f7e2ca;
+  border: 1px solid #e7c49f;
   border-radius: 8px;
-  color: #553b27 !important;
+  color: #51351e !important;
   text-decoration: none !important;
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 .cta-link:hover {
-  border-color: #e4c19b;
-  background: #ffedda;
+  border-color: #ddb487;
+  background: #f3d6b6;
 }
 
 .cta-label {
   font-size: 15.5px;
   font-weight: 600;
-  color: #553b27;
+  color: #51351e;
 }
 
 .cta-arrow {
   font-size: 13.5px;
-  color: #a05b27;
+  color: #914b1d;
   font-weight: 600;
   white-space: nowrap;
 }

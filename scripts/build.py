@@ -303,7 +303,7 @@ a:hover { text-decoration: underline; }
 }
 
 .disclosure {
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.6;
   color: #555555;
   background: var(--soft);

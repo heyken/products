@@ -59,20 +59,21 @@ def format_inline(text: str, asset_prefix: str) -> str:
         return (
             f'<figure class="post-figure">'
             f'<img src="{html.escape(resolved)}" alt="{alt}" loading="lazy" />'
-            f"{f'<figcaption>{alt}</figcaption>' if alt else ''}"
             f"</figure>"
         )
 
     escaped = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", repl_img, escaped)
 
-    # CTA button syntax: [CTA:text](url)
+    # CTA link syntax: [CTA:text](url)
     def repl_cta(match: re.Match) -> str:
         label = match.group(1)
         url = match.group(2)
         return (
             f'<div class="cta-box">'
-            f'<a class="cta-button" href="{url}" target="_blank" rel="noopener noreferrer sponsored">'
-            f"{label} →</a>"
+            f'<a class="cta-link" href="{url}" target="_blank" rel="noopener noreferrer sponsored">'
+            f'<span class="cta-label">{label}</span>'
+            f'<span class="cta-arrow">쿠팡에서 보기 ↗</span>'
+            f"</a>"
             f"</div>"
         )
 
@@ -188,17 +189,12 @@ def markdown_to_html(body: str, asset_prefix: str) -> str:
 def write_stylesheet(assets_dir: Path) -> None:
     css = """
 :root {
-  --bg: #fdfaf6;
-  --surface: #ffffff;
-  --text: #2c2c2c;
-  --muted: #6e675f;
-  --border: #eee5da;
-  --accent: #e05a36;
-  --accent-soft: #fff2ec;
-  --mint: #247261;
-  --mint-soft: #eef8f5;
-  --amber: #8d5b13;
-  --amber-soft: #fff9eb;
+  --bg: #ffffff;
+  --text: #222222;
+  --muted: #767676;
+  --border: #eeeeee;
+  --soft: #f8f8f7;
+  --link: #1a5fb4;
 }
 
 * { box-sizing: border-box; }
@@ -208,33 +204,33 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
-  line-height: 1.8;
+  line-height: 1.85;
   -webkit-font-smoothing: antialiased;
 }
 
 a {
-  color: #0056d6;
+  color: var(--link);
   text-decoration: none;
 }
 a:hover { text-decoration: underline; }
 
 .container {
-  max-width: 760px;
+  max-width: 680px;
   margin: 0 auto;
   padding: 0 20px;
 }
 
 .site-header {
-  background: var(--surface);
   border-bottom: 1px solid var(--border);
-  padding: 22px 0;
-  margin-bottom: 32px;
+  padding: 24px 0 20px;
+  margin-bottom: 36px;
 }
 
 .site-title {
   margin: 0;
-  font-size: 22px;
-  font-weight: 800;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 .site-title a {
   color: var(--text);
@@ -243,223 +239,208 @@ a:hover { text-decoration: underline; }
 
 .site-subtitle {
   margin: 4px 0 0;
-  font-size: 14px;
+  font-size: 13.5px;
   color: var(--muted);
 }
 
 .post-list {
-  display: grid;
-  gap: 18px;
+  display: block;
 }
 
 .post-card {
   display: block;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 24px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
   color: inherit;
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.post-card:first-child {
+  padding-top: 4px;
 }
 .post-card:hover {
   text-decoration: none;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+}
+.post-card:hover h2 {
+  color: var(--link);
 }
 
 .post-meta {
-  display: flex;
-  align-items: center;
-  gap: 10px;
   font-size: 13px;
   color: var(--muted);
-  margin-bottom: 8px;
-}
-
-.badge {
-  display: inline-block;
-  padding: 2px 10px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-weight: 700;
-  font-size: 12px;
+  margin-bottom: 6px;
 }
 
 .post-card h2 {
   margin: 0 0 8px;
   font-size: 20px;
+  font-weight: 700;
   line-height: 1.45;
+  letter-spacing: -0.02em;
   color: var(--text);
+  transition: color 0.12s ease;
 }
 
 .post-card p {
   margin: 0;
   font-size: 15px;
-  color: var(--muted);
+  line-height: 1.65;
+  color: #555555;
 }
 
 .article-wrap {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 36px 32px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  padding: 4px 0 24px;
 }
 
 .article-header {
-  margin-bottom: 24px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--border);
+  margin-bottom: 28px;
 }
 
 .article-header h1 {
   margin: 8px 0 0;
-  font-size: 26px;
-  line-height: 1.4;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.38;
+  letter-spacing: -0.025em;
 }
 
 .disclosure {
-  background: var(--amber-soft);
-  border: 1px solid #f2dc9b;
-  border-radius: 10px;
-  padding: 12px 16px;
-  font-size: 13.5px;
-  color: #5c4920;
-  margin-bottom: 24px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #555555;
+  background: var(--soft);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin-bottom: 26px;
 }
 
 .article-body p {
-  margin: 0 0 18px;
+  margin: 0 0 20px;
   font-size: 16.5px;
   line-height: 1.9;
+  color: #2b2b2b;
 }
 
 .article-body h2 {
-  font-size: 21px;
-  color: var(--accent);
-  border-left: 5px solid #ff8a65;
-  background: var(--accent-soft);
-  padding: 6px 14px;
-  margin: 34px 0 14px;
-  border-radius: 0 8px 8px 0;
+  font-size: 20.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #111111;
+  margin: 42px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
 }
 
 .article-body h3 {
-  font-size: 18.5px;
-  color: var(--mint);
-  border-left: 4px solid #4db69c;
-  background: var(--mint-soft);
-  padding: 5px 12px;
-  margin: 30px 0 12px;
-  border-radius: 0 8px 8px 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #222222;
+  margin: 34px 0 12px;
 }
 
 .article-body mark {
-  background: #fff1bf;
-  padding: 2px 5px;
-  border-radius: 4px;
+  background: #f5f0dc;
+  padding: 1px 4px;
 }
 
 .article-body blockquote {
-  margin: 20px 0;
-  padding: 14px 18px;
-  background: #f5f9ff;
-  border-left: 4px solid #75b4f5;
-  color: #385c82;
-  border-radius: 0 10px 10px 0;
-  font-size: 14.5px;
+  margin: 22px 0;
+  padding: 4px 0 4px 16px;
+  border-left: 3px solid #dddddd;
+  color: #555555;
+  font-size: 15.5px;
 }
 
 .article-body ul {
-  margin: 0 0 20px;
+  margin: 0 0 22px;
   padding-left: 20px;
 }
 
 .article-body li {
   margin-bottom: 8px;
   font-size: 16px;
+  line-height: 1.8;
 }
 
 .article-body hr {
   border: none;
   border-top: 1px solid var(--border);
-  margin: 28px 0;
+  margin: 32px 0;
 }
 
 .post-figure {
-  margin: 22px 0;
+  margin: 26px 0;
   text-align: center;
 }
 
 .post-figure img {
   max-width: 100%;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-}
-
-.post-figure figcaption {
-  margin-top: 6px;
-  font-size: 13px;
-  color: var(--muted);
+  border-radius: 6px;
 }
 
 .cta-box {
-  margin: 26px 0;
-  padding: 20px;
-  background: var(--accent-soft);
-  border: 2px solid #ff9b78;
-  border-radius: 14px;
-  text-align: center;
+  margin: 30px 0;
 }
 
-.cta-button {
-  display: inline-block;
-  background: var(--accent);
-  color: #ffffff !important;
-  font-weight: 700;
-  font-size: 16px;
-  padding: 13px 24px;
-  border-radius: 10px;
+.cta-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 18px;
+  background: var(--soft);
+  border: 1px solid #e2e2e0;
+  border-radius: 8px;
+  color: var(--text) !important;
   text-decoration: none !important;
+  transition: border-color 0.15s ease, background 0.15s ease;
 }
-.cta-button:hover {
-  opacity: 0.92;
+.cta-link:hover {
+  border-color: #bbbbbb;
+  background: #f2f2f0;
+}
+
+.cta-label {
+  font-size: 15.5px;
+  font-weight: 600;
+}
+
+.cta-arrow {
+  font-size: 13.5px;
+  color: var(--link);
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 24px;
+  margin-top: 32px;
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.8;
 }
 
 .tag {
-  font-size: 13px;
-  color: var(--muted);
-  background: #f4efe8;
-  padding: 4px 10px;
-  border-radius: 999px;
+  margin-right: 10px;
 }
 
 .back-link {
   display: inline-block;
-  margin-top: 24px;
+  margin-top: 28px;
   font-size: 14px;
-  font-weight: 600;
   color: var(--muted);
 }
 
 .site-footer {
+  border-top: 1px solid var(--border);
+  margin-top: 56px;
+  padding: 28px 20px 44px;
   text-align: center;
-  padding: 36px 20px 48px;
   font-size: 13px;
   color: var(--muted);
 }
 
 @media (max-width: 600px) {
-  .article-wrap { padding: 24px 18px; }
-  .article-header h1 { font-size: 22px; }
+  .article-header h1 { font-size: 23px; }
+  .cta-link { flex-direction: column; align-items: flex-start; gap: 4px; }
 }
 """.strip()
     (assets_dir / "style.css").write_text(css + "\n", encoding="utf-8")
@@ -514,8 +495,7 @@ def render_post_page(site: dict, post: dict) -> str:
 
       <header class="article-header">
         <div class="post-meta">
-          <span class="badge">{category}</span>
-          <time datetime="{date}">{date}</time>
+          <span>{category}</span> · <time datetime="{date}">{date}</time>
         </div>
         <h1>{title}</h1>
       </header>
@@ -549,8 +529,7 @@ def render_index_page(site: dict, posts: list[dict]) -> str:
         cards.append(
             f"""<a class="post-card" href="posts/{html.escape(post['slug'])}/index.html">
       <div class="post-meta">
-        <span class="badge">{html.escape(post['category'])}</span>
-        <time datetime="{html.escape(post['date'])}">{html.escape(post['date'])}</time>
+        <span>{html.escape(post['category'])}</span> · <time datetime="{html.escape(post['date'])}">{html.escape(post['date'])}</time>
       </div>
       <h2>{html.escape(post['title'])}</h2>
       <p>{html.escape(post['summary'])}</p>

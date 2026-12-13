@@ -349,8 +349,8 @@ a:hover { text-decoration: underline; }
   letter-spacing: -0.025em;
 }
 
-.article-samsung-bespoke-jet-400w .article-header h1,
-.article-samsung-bespoke-jet-400w .article-body h2 {
+.article-header h1,
+.article-body h2 {
   font-family: "Jua", "Apple SD Gothic Neo", sans-serif;
   font-weight: 400;
   letter-spacing: -0.01em;
@@ -568,9 +568,7 @@ def render_post_page(site: dict, post: dict) -> str:
     date = html.escape(post["date"])
     tags_html = "".join(f'<span class="tag">#{html.escape(t)}</span>' for t in post["tags"])
     verify_meta = render_verification_meta(site)
-    font_links = ""
-    if post["slug"] == "samsung-bespoke-jet-400w":
-        font_links = '''
+    font_links = '''
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet" />'''

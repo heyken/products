@@ -13,3 +13,4 @@ venv/
 
 # Scratch / Naver helper files (root only)
 /posts/
+.agents/

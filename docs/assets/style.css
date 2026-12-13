@@ -232,6 +232,10 @@ a:hover { text-decoration: underline; }
   margin-right: 10px;
 }
 
+.title-product {
+  color: var(--link);
+}
+
 .back-link {
   display: inline-block;
   margin-top: 28px;

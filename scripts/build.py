@@ -422,6 +422,10 @@ a:hover { text-decoration: underline; }
   margin-right: 10px;
 }
 
+.title-product {
+  color: var(--link);
+}
+
 .back-link {
   display: inline-block;
   margin-top: 28px;
@@ -444,6 +448,16 @@ a:hover { text-decoration: underline; }
 }
 """.strip()
     (assets_dir / "style.css").write_text(css + "\n", encoding="utf-8")
+
+
+def format_title_html(raw_title: str) -> str:
+    """Highlight leading [Product Name] tag cleanly in rendered headings."""
+    match = re.match(r"^(\[[^\]]+\])\s*(.*)$", raw_title.strip())
+    if not match:
+        return html.escape(raw_title)
+    product_part = html.escape(match.group(1))
+    rest_part = html.escape(match.group(2))
+    return f'<span class="title-product">{product_part}</span> {rest_part}'.strip()
 
 
 def render_verification_meta(site: dict) -> str:
@@ -497,7 +511,7 @@ def render_post_page(site: dict, post: dict) -> str:
         <div class="post-meta">
           <span>{category}</span> · <time datetime="{date}">{date}</time>
         </div>
-        <h1>{title}</h1>
+        <h1>{format_title_html(post["title"])}</h1>
       </header>
 
       <div class="article-body">
@@ -531,7 +545,7 @@ def render_index_page(site: dict, posts: list[dict]) -> str:
       <div class="post-meta">
         <span>{html.escape(post['category'])}</span> · <time datetime="{html.escape(post['date'])}">{html.escape(post['date'])}</time>
       </div>
-      <h2>{html.escape(post['title'])}</h2>
+      <h2>{format_title_html(post['title'])}</h2>
       <p>{html.escape(post['summary'])}</p>
     </a>"""
         )

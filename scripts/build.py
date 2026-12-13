@@ -286,6 +286,42 @@ a:hover { text-decoration: underline; }
   color: #555555;
 }
 
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 36px 0 52px;
+}
+
+.pagination a,
+.pagination span {
+  display: inline-flex;
+  min-width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.pagination .current {
+  border-color: #a9492e;
+  background: #a9492e;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.pagination .disabled,
+.pagination .ellipsis {
+  border-color: transparent;
+  color: var(--muted);
+}
+
 .article-wrap {
   padding: 4px 0 24px;
 }
@@ -317,6 +353,11 @@ a:hover { text-decoration: underline; }
   font-size: 16.5px;
   line-height: 1.9;
   color: #2b2b2b;
+}
+
+.article-body strong {
+  color: #a9492e;
+  font-weight: 700;
 }
 
 .article-body h2 {
@@ -536,13 +577,20 @@ def render_post_page(site: dict, post: dict) -> str:
 """
 
 
-def render_index_page(site: dict, posts: list[dict]) -> str:
+def render_index_page(site: dict, posts: list[dict], page_number: int, total_pages: int) -> str:
     site_title = html.escape(site["title"])
     verify_meta = render_verification_meta(site)
+    path_prefix = "" if page_number == 1 else "../../"
+
+    def page_href(target_page: int) -> str:
+        if target_page == 1:
+            return "index.html" if page_number == 1 else "../../index.html"
+        return f"page/{target_page}/index.html" if page_number == 1 else f"../{target_page}/index.html"
+
     cards = []
     for post in posts:
         cards.append(
-            f"""<a class="post-card" href="posts/{html.escape(post['slug'])}/index.html">
+            f"""<a class="post-card" href="{path_prefix}posts/{html.escape(post['slug'])}/index.html">
       <div class="post-meta">
         <span>{html.escape(post['category'])}</span> · <time datetime="{html.escape(post['date'])}">{html.escape(post['date'])}</time>
       </div>
@@ -552,6 +600,32 @@ def render_index_page(site: dict, posts: list[dict]) -> str:
         )
 
     cards_html = "\n    ".join(cards) if cards else "<p>아직 등록된 글이 없습니다.</p>"
+    pagination_html = ""
+    if total_pages > 1:
+        page_items: list[str] = []
+        visible_pages = sorted({1, total_pages, *range(max(1, page_number - 2), min(total_pages, page_number + 2) + 1)})
+        previous_page = 0
+        for number in visible_pages:
+            if previous_page and number - previous_page > 1:
+                page_items.append('<span class="ellipsis" aria-hidden="true">…</span>')
+            if number == page_number:
+                page_items.append(f'<span class="current" aria-current="page">{number}</span>')
+            else:
+                page_items.append(f'<a href="{page_href(number)}">{number}</a>')
+            previous_page = number
+        previous = (
+            f'<a href="{page_href(page_number - 1)}" rel="prev">이전</a>'
+            if page_number > 1 else '<span class="disabled">이전</span>'
+        )
+        following = (
+            f'<a href="{page_href(page_number + 1)}" rel="next">다음</a>'
+            if page_number < total_pages else '<span class="disabled">다음</span>'
+        )
+        pagination_html = (
+            f'<nav class="pagination" aria-label="글 목록 페이지">{previous}'
+            + "".join(page_items)
+            + f'{following}</nav>'
+        )
     return f"""<!DOCTYPE html>
 <html lang="{html.escape(site.get('language', 'ko'))}">
 <head>
@@ -563,12 +637,12 @@ def render_index_page(site: dict, posts: list[dict]) -> str:
   <meta property="og:type" content="website" />
   <meta property="og:title" content="{site_title}" />
   <meta property="og:description" content="{html.escape(site['description'])}" />
-  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="{path_prefix}assets/style.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="container">
-      <h1 class="site-title"><a href="index.html">{site_title}</a></h1>
+      <h1 class="site-title"><a href="{path_prefix}index.html">{site_title}</a></h1>
       <p class="site-subtitle">{html.escape(site['subtitle'])}</p>
     </div>
   </header>
@@ -577,6 +651,7 @@ def render_index_page(site: dict, posts: list[dict]) -> str:
     <section class="post-list">
       {cards_html}
     </section>
+{pagination_html}
   </main>
 
   <footer class="site-footer">
@@ -587,7 +662,7 @@ def render_index_page(site: dict, posts: list[dict]) -> str:
 """
 
 
-def write_seo_files(site: dict, posts: list[dict]) -> None:
+def write_seo_files(site: dict, posts: list[dict], total_pages: int) -> None:
     base_url = site.get("base_url", "").rstrip("/")
     robots_lines = ["User-agent: *", "Allow: /"]
     if base_url:
@@ -598,6 +673,8 @@ def write_seo_files(site: dict, posts: list[dict]) -> None:
         return
 
     urls = [f"  <url><loc>{html.escape(base_url)}/</loc></url>"]
+    for page_number in range(2, total_pages + 1):
+        urls.append(f"  <url><loc>{html.escape(base_url)}/page/{page_number}/</loc></url>")
     for post in posts:
         urls.append(
             f"  <url><loc>{html.escape(base_url)}/posts/{html.escape(post['slug'])}/</loc>"
@@ -648,8 +725,19 @@ def build() -> None:
             (post_dir / "index.html").write_text(render_post_page(site, post), encoding="utf-8")
 
     posts.sort(key=lambda p: p["date"], reverse=True)
-    (DOCS_DIR / "index.html").write_text(render_index_page(site, posts), encoding="utf-8")
-    write_seo_files(site, posts)
+    posts_per_page = 20
+    total_pages = max(1, (len(posts) + posts_per_page - 1) // posts_per_page)
+    for page_number in range(1, total_pages + 1):
+        start = (page_number - 1) * posts_per_page
+        page_posts = posts[start : start + posts_per_page]
+        page_html = render_index_page(site, page_posts, page_number, total_pages)
+        if page_number == 1:
+            (DOCS_DIR / "index.html").write_text(page_html, encoding="utf-8")
+        else:
+            page_dir = DOCS_DIR / "page" / str(page_number)
+            page_dir.mkdir(parents=True, exist_ok=True)
+            (page_dir / "index.html").write_text(page_html, encoding="utf-8")
+    write_seo_files(site, posts, total_pages)
     print(f"Built {len(posts)} post(s) into {DOCS_DIR}")
 
 

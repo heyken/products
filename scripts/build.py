@@ -547,15 +547,27 @@ def format_title_html(raw_title: str) -> str:
     return f'<span class="title-product">{product_part}</span> {rest_part}'.strip()
 
 
-def render_verification_meta(site: dict) -> str:
-    """Render optional search-engine verification meta tags."""
+def render_head_tags(site: dict) -> str:
+    """Render search-engine verification tags and optional GA4 tracking."""
     tags: list[str] = []
     google_code = site.get("google_site_verification", "").strip()
     naver_code = site.get("naver_site_verification", "").strip()
+    analytics_id = site.get("google_analytics_id", "").strip()
     if google_code:
         tags.append(f'  <meta name="google-site-verification" content="{html.escape(google_code)}" />')
     if naver_code:
         tags.append(f'  <meta name="naver-site-verification" content="{html.escape(naver_code)}" />')
+    if re.fullmatch(r"G-[A-Z0-9]+", analytics_id):
+        safe_id = html.escape(analytics_id)
+        tags.append(
+            f'''  <script async src="https://www.googletagmanager.com/gtag/js?id={safe_id}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){{window.dataLayer.push(arguments);}}
+    gtag('js', new Date());
+    gtag('config', '{safe_id}');
+  </script>'''
+        )
     return "\n".join(tags)
 
 
@@ -567,7 +579,7 @@ def render_post_page(site: dict, post: dict) -> str:
     category = html.escape(post["category"])
     date = html.escape(post["date"])
     tags_html = "".join(f'<span class="tag">#{html.escape(t)}</span>' for t in post["tags"])
-    verify_meta = render_verification_meta(site)
+    verify_meta = render_head_tags(site)
     font_links = '''
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -629,7 +641,7 @@ def render_post_page(site: dict, post: dict) -> str:
 
 def render_index_page(site: dict, posts: list[dict], page_number: int, total_pages: int) -> str:
     site_title = html.escape(site["title"])
-    verify_meta = render_verification_meta(site)
+    verify_meta = render_head_tags(site)
     path_prefix = "" if page_number == 1 else "../../"
 
     def page_href(target_page: int) -> str:

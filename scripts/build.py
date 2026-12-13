@@ -465,6 +465,18 @@ a:hover { text-decoration: underline; }
     (assets_dir / "style.css").write_text(css + "\n", encoding="utf-8")
 
 
+def render_verification_meta(site: dict) -> str:
+    """Render optional search-engine verification meta tags."""
+    tags: list[str] = []
+    google_code = site.get("google_site_verification", "").strip()
+    naver_code = site.get("naver_site_verification", "").strip()
+    if google_code:
+        tags.append(f'  <meta name="google-site-verification" content="{html.escape(google_code)}" />')
+    if naver_code:
+        tags.append(f'  <meta name="naver-site-verification" content="{html.escape(naver_code)}" />')
+    return "\n".join(tags)
+
+
 def render_post_page(site: dict, post: dict) -> str:
     title = html.escape(post["title"])
     site_title = html.escape(site["title"])
@@ -473,6 +485,7 @@ def render_post_page(site: dict, post: dict) -> str:
     category = html.escape(post["category"])
     date = html.escape(post["date"])
     tags_html = "".join(f'<span class="tag">#{html.escape(t)}</span>' for t in post["tags"])
+    verify_meta = render_verification_meta(site)
 
     return f"""<!DOCTYPE html>
 <html lang="{html.escape(site.get('language', 'ko'))}">
@@ -481,6 +494,7 @@ def render_post_page(site: dict, post: dict) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title} | {site_title}</title>
   <meta name="description" content="{desc}" />
+{verify_meta}
   <meta property="og:type" content="article" />
   <meta property="og:title" content="{title}" />
   <meta property="og:description" content="{desc}" />
@@ -529,6 +543,7 @@ def render_post_page(site: dict, post: dict) -> str:
 
 def render_index_page(site: dict, posts: list[dict]) -> str:
     site_title = html.escape(site["title"])
+    verify_meta = render_verification_meta(site)
     cards = []
     for post in posts:
         cards.append(
@@ -550,6 +565,7 @@ def render_index_page(site: dict, posts: list[dict]) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{site_title}</title>
   <meta name="description" content="{html.escape(site['description'])}" />
+{verify_meta}
   <meta property="og:type" content="website" />
   <meta property="og:title" content="{site_title}" />
   <meta property="og:description" content="{html.escape(site['description'])}" />

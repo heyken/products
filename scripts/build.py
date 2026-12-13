@@ -79,6 +79,16 @@ def format_inline(text: str, asset_prefix: str) -> str:
 
     escaped = re.sub(r"\[CTA:([^\]]+)\]\(([^)]+)\)", repl_cta, escaped)
 
+    # Internal product recommendation: [내부:표시 문구](post-slug)
+    escaped = re.sub(
+        r"\[내부:([^\]]+)\]\(([a-z0-9-]+)\)",
+        lambda match: (
+            f'<a href="{asset_prefix}/posts/{match.group(2)}/index.html">'
+            f'{match.group(1)}</a>'
+        ),
+        escaped,
+    )
+
     # Standard links: [text](url)
     escaped = re.sub(
         r"\[([^\]]+)\]\(([^)]+)\)",

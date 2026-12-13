@@ -31,6 +31,4 @@ tags: [미닉스더시프트, 미니김치냉장고, 소형김치냉장고, 김�
 
 [CTA:미닉스 더 시프트 미니 김치냉장고 구성과 상세 정보 확인하기](https://link.coupang.com/a/jrGVXe3yVw)
 
-## 이런 제품은 어떠세요?
-
 [내부:미닉스 더 플렌더 PRO](minix-flender-pro)도 확인해 보시겠어요?

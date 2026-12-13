@@ -29,6 +29,4 @@ tags: [삼성비스포크AI제트, 400W청소기, 무선청소기추천, 삼성�
 
 [CTA:삼성 비스포크 AI 제트 400W 옵션과 상세 정보 확인하기](https://link.coupang.com/a/jrGW7jVCGy)
 
-## 이런 제품은 어떠세요?
-
 [내부:LG 휘센 오브제 제습기 21L](lg-whisen-dehumidifier-21l)도 확인해 보시겠어요?

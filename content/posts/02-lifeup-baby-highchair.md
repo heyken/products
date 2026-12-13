@@ -38,6 +38,4 @@ tags: [아기식탁의자, 유아하이체어, 이유식의자, 라이프업연�
 
 [CTA:라이프업 연구소 안심 스탠딩 2-way 아기 식탁의자](https://link.coupang.com/a/jrBFDej5oG)
 
-## 이런 제품은 어떠세요?
-
 [내부:마더케이 허그 이유식 3구 흡착식판](motherk-hug-suction-plate)도 확인해 보시겠어요?

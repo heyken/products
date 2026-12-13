@@ -35,6 +35,4 @@ tags: [베이비브레짜젖병세척기, BRZ0103, 젖병세척기, 젖병소독
 
 [CTA:베이비브레짜 BRZ0103 젖병세척기 구성 확인하기](https://link.coupang.com/a/jrE0ZptoOG)
 
-## 이런 제품은 어떠세요?
-
 [내부:베이비브레짜 BRZFRP-1A 자동 분유제조기](babybrezza-formula-pro-advanced)도 확인해 보시겠어요?

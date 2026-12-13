@@ -35,6 +35,4 @@ tags: [마더케이, 허그흡착식판, 이유식식판, 실리콘식판, 아�
 
 [CTA:마더케이 허그 3구 흡착식판 옵션 확인하기](https://link.coupang.com/a/jrEMS8FaYD)
 
-## 이런 제품은 어떠세요?
-
 [내부:라이프업 연구소 2-way 아기 식탁의자](lifeup-baby-highchair)도 확인해 보시겠어요?

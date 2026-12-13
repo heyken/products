@@ -33,6 +33,4 @@ tags: [아토팜MLE크림, 아기보습크림, 유아크림, 민감성피부보�
 
 [CTA:아토팜 MLE 크림 160ml 구성과 후기 확인하기](https://link.coupang.com/a/jrEH1b0mpE)
 
-## 이런 제품은 어떠세요?
-
 [내부:마이비 아기 비누](mybee-baby-soap)도 확인해 보시겠어요?

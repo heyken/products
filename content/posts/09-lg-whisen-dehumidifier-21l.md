@@ -29,6 +29,4 @@ LG 휘센 오브제 제습기 21L(DQ214MWGA)는 하루 최대 제습량 21L 제�
 
 [CTA:LG 휘센 오브제 제습기 21L 구성과 상세 정보 확인하기](https://link.coupang.com/a/jrGQk7FuWy)
 
-## 이런 제품은 어떠세요?
-
 [내부:위닉스 올바른 가열식 가습기](winix-heated-humidifier)도 확인해 보시겠어요?

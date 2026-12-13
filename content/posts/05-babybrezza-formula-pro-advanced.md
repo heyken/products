@@ -35,6 +35,4 @@ BRZFRP-1A의 현재 구성과 상세 사용 안내는 아래 상품 페이지에
 
 [CTA:베이비브레짜 BRZFRP-1A 구성과 후기 확인하기](https://link.coupang.com/a/jrESfdDLGe)
 
-## 이런 제품은 어떠세요?
-
 [내부:베이비브레짜 원스텝 젖병세척기](babybrezza-one-step-bottle-washer)도 확인해 보시겠어요?

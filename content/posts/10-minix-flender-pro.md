@@ -31,6 +31,4 @@ tags: [미닉스더플렌더PRO, 음식물처리기, 음식물쓰레기처리기
 
 [CTA:미닉스 더 플렌더 PRO 구성과 상세 정보 확인하기](https://link.coupang.com/a/jrGR7CshfE)
 
-## 이런 제품은 어떠세요?
-
 [내부:미닉스 더 시프트 미니 김치냉장고](minix-shift-mini-kimchi-fridge)도 확인해 보시겠어요?

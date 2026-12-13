@@ -43,6 +43,4 @@ tags: [마이비아기비누, 아기비누, 신생아비누, 아기엉덩이비�
 
 [CTA:마이비 아기 비누 구성 및 가격 정보](https://link.coupang.com/a/jrx4CNQSzI)
 
-## 이런 제품은 어떠세요?
-
 [내부:아토팜 MLE 크림 160ml](atopalm-mle-cream)도 확인해 보시겠어요?

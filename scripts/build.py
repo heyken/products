@@ -423,7 +423,8 @@ a:hover { text-decoration: underline; }
 }
 
 .title-product {
-  color: var(--link);
+  color: #a9492e;
+  font-weight: 800;
 }
 
 .back-link {

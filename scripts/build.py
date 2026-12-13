@@ -349,6 +349,13 @@ a:hover { text-decoration: underline; }
   letter-spacing: -0.025em;
 }
 
+.article-samsung-bespoke-jet-400w .article-header h1,
+.article-samsung-bespoke-jet-400w .article-body h2 {
+  font-family: "Jua", "Apple SD Gothic Neo", sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
 .disclosure {
   font-size: 15px;
   line-height: 1.6;
@@ -561,6 +568,12 @@ def render_post_page(site: dict, post: dict) -> str:
     date = html.escape(post["date"])
     tags_html = "".join(f'<span class="tag">#{html.escape(t)}</span>' for t in post["tags"])
     verify_meta = render_verification_meta(site)
+    font_links = ""
+    if post["slug"] == "samsung-bespoke-jet-400w":
+        font_links = '''
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet" />'''
 
     return f"""<!DOCTYPE html>
 <html lang="{html.escape(site.get('language', 'ko'))}">
@@ -573,6 +586,7 @@ def render_post_page(site: dict, post: dict) -> str:
   <meta property="og:type" content="article" />
   <meta property="og:title" content="{title}" />
   <meta property="og:description" content="{desc}" />
+{font_links}
   <link rel="stylesheet" href="../../assets/style.css" />
 </head>
 <body>
@@ -584,7 +598,7 @@ def render_post_page(site: dict, post: dict) -> str:
   </header>
 
   <main class="container">
-    <article class="article-wrap">
+    <article class="article-wrap article-{html.escape(post['slug'])}">
       <div class="disclosure">※ {disclosure}</div>
 
       <header class="article-header">

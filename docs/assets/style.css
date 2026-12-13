@@ -148,6 +148,13 @@ a:hover { text-decoration: underline; }
   letter-spacing: -0.025em;
 }
 
+.article-samsung-bespoke-jet-400w .article-header h1,
+.article-samsung-bespoke-jet-400w .article-body h2 {
+  font-family: "Jua", "Apple SD Gothic Neo", sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
 .disclosure {
   font-size: 15px;
   line-height: 1.6;

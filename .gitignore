@@ -11,5 +11,5 @@ __pycache__/
 .venv/
 venv/
 
-# Scratch / Naver helper files
-posts/
+# Scratch / Naver helper files (root only)
+/posts/

@@ -37,4 +37,4 @@ tags: [베이비브레짜젖병세척기, BRZ0103, 젖병세척기, 젖병소독
 
 ## 이런 제품은 어떠세요?
 
-분유 수유 준비를 한 흐름으로 살펴보고 있다면 [내부:베이비브레짜 BRZFRP-1A 자동 분유제조기](babybrezza-formula-pro-advanced)도 어떠세요? 조유 설정과 젖병 세척을 각각 어떤 방식으로 할지 비교해 볼 수 있습니다.
+[내부:베이비브레짜 BRZFRP-1A 자동 분유제조기](babybrezza-formula-pro-advanced)도 확인해 보시겠어요?

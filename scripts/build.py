@@ -83,8 +83,9 @@ def format_inline(text: str, asset_prefix: str) -> str:
     escaped = re.sub(
         r"\[내부:([^\]]+)\]\(([a-z0-9-]+)\)",
         lambda match: (
-            f'<a href="{asset_prefix}/posts/{match.group(2)}/index.html">'
-            f'{match.group(1)}</a>'
+            f'<a class="related-product-link" '
+            f'href="{asset_prefix}/posts/{match.group(2)}/index.html">'
+            f'{match.group(1)}<span class="related-product-arrow" aria-hidden="true"> ↗</span></a>'
         ),
         escaped,
     )
@@ -368,6 +369,32 @@ a:hover { text-decoration: underline; }
 .article-body strong {
   color: #a9492e;
   font-weight: 700;
+}
+
+.article-body .related-product-link {
+  display: inline;
+  padding: 2px 5px;
+  border: 1px solid #d2def7;
+  border-radius: 4px;
+  background: #eef3ff;
+  color: #163f91;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.article-body .related-product-link:hover {
+  background: #e3ebff;
+  border-color: #a9bee9;
+}
+
+.related-product-arrow {
+  white-space: nowrap;
+  font-size: 0.86em;
+  text-decoration: none;
 }
 
 .article-body h2 {

@@ -1,0 +1,15 @@
+# Secrets & environment variables (never commit API keys!)
+.env
+.env.*
+*.key
+*.pem
+
+# macOS & Python caches
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Scratch / Naver helper files
+posts/

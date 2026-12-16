@@ -775,6 +775,10 @@ def build() -> None:
                 "slug": slug,
                 "title": meta.get("title", slug),
                 "date": meta.get("date", datetime.now().strftime("%Y-%m-%d")),
+                # Numeric post prefixes represent publishing order. Use them as
+                # a tie-breaker so a later post stays above older posts from
+                # the same date on the paginated index.
+                "order": int(md_path.stem.split("-", 1)[0]) if md_path.stem.split("-", 1)[0].isdigit() else 0,
                 "category": meta.get("category", "육아템"),
                 "summary": meta.get("summary", ""),
                 "tags": meta.get("tags", []),
@@ -786,7 +790,7 @@ def build() -> None:
             post_dir.mkdir(parents=True, exist_ok=True)
             (post_dir / "index.html").write_text(render_post_page(site, post), encoding="utf-8")
 
-    posts.sort(key=lambda p: p["date"], reverse=True)
+    posts.sort(key=lambda p: (p["date"], p["order"]), reverse=True)
     posts_per_page = 20
     total_pages = max(1, (len(posts) + posts_per_page - 1) // posts_per_page)
     for page_number in range(1, total_pages + 1):

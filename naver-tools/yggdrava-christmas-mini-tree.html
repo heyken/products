@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YGGDRAVA 크리스마스 미니트리 네이버 블로그 복사 도구</title>
+  <style>
+    body { margin: 0; padding: 32px 16px 80px; background: #fdf7f2; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; color: #2b2b2b; }
+    .helper-panel, .editor-preview { max-width: 720px; margin: 0 auto 24px; background: #fff; border: 1px solid #f0dfd1; border-radius: 16px; padding: 22px 26px; }
+    .editor-preview { padding: 42px 36px; border-color: #f1e6dc; }
+    .helper-panel h1 { margin: 0 0 12px; font-size: 17px; }
+    .helper-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+    .title-box { flex: 1; min-width: 240px; background: #fff9f4; border: 1px solid #f0d8c6; border-radius: 10px; padding: 10px 14px; font-size: 14px; font-weight: 600; }
+    .btn { border: 0; border-radius: 10px; padding: 11px 18px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .btn-primary { background: #e8744f; color: #fff; }
+    .btn-secondary { background: #f6ebe1; color: #4d3c30; }
+    .helper-tip { margin: 8px 0 0; font-size: 13px; color: #666; line-height: 1.7; }
+    .toast { display: inline-block; font-size: 13px; font-weight: 700; color: #2e7d32; opacity: 0; transition: opacity .2s ease; }
+    .toast.show { opacity: 1; }
+    @media (max-width: 600px) { .editor-preview { padding: 28px 20px; } }
+  </style>
+</head>
+<body>
+  <div class="helper-panel">
+    <h1>네이버 블로그 복사 도구 · YGGDRAVA 크리스마스 미니트리</h1>
+    <div class="helper-row">
+      <div class="title-box" id="post-title">YGGDRAVA 크리스마스 미니트리 풀세트, 작은 공간에 놓는 연말 장식</div>
+      <button class="btn btn-secondary" onclick="copyTitle()">제목 복사</button>
+      <span class="toast" id="title-toast">복사 완료!</span>
+    </div>
+    <div class="helper-row">
+      <button class="btn btn-primary" onclick="copyBody()">본문 서식 채로 전체 복사하기</button>
+      <button class="btn btn-secondary" onclick="copyTags()">해시태그 복사</button>
+      <span class="toast" id="body-toast">네이버 글쓰기 화면에서 붙여넣으세요</span>
+    </div>
+    <p class="helper-tip">
+      제목은 네이버 제목란에, 본문은 본문 복사 버튼으로 붙여넣으세요.<br />
+      사진 안내 상자는 네이버 편집기의 사진 첨부로 이미지를 넣은 뒤 지워주세요. 해시태그는 태그 입력란에 붙이면 됩니다.
+    </p>
+  </div>
+
+  <div class="editor-preview" id="post-content">
+    <p style="font-size:14px; line-height:1.7; color:#5c4b23; background-color:#fff9e6; border:1px solid #f3dc9c; padding:12px 16px; margin:0 0 26px;">
+      <strong>※ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</strong>
+    </p>
+
+    <p style="font-size:16px; line-height:1.9; color:#2b2b2b; margin:0 0 18px;">
+      크리스마스 분위기는 내고 싶은데 큰 트리를 세울 자리는 마땅치 않을 때가 있죠. YGGDRAVA 크리스마스 미니트리 장식 풀세트는 식탁이나 선반, 책상 한쪽에 둘 만한 작은 트리를 찾는 분들이 살펴볼 제품이에요.
+    </p>
+
+    <blockquote style="background-color:#f0f7ff; border-left:4px solid #6cb2f7; padding:14px 18px; margin:22px 0 30px; font-size:14px; color:#365f8d;">
+      <strong>[제품 사진 1 넣기]</strong> 레드 리본과 오너먼트가 보이는 트리 전체 사진
+    </blockquote>
+
+    <h3 style="font-size:19px; color:#c94e2c; border-left:5px solid #ff8a65; padding:4px 0 4px 12px; margin:34px 0 14px; background-color:#fff6f2;">
+      큰 트리 대신 테이블 위에
+    </h3>
+    <p style="font-size:16px; line-height:1.9; color:#2b2b2b; margin:0 0 22px;">
+      높이가 큰 트리는 조립과 보관 공간까지 생각해야 하지만, 미니트리는 작은 자리에도 계절 장식을 더하기 좋아요. 이 제품은 <strong style="color:#e05a36;">레드 리본과 볼 장식, 별 장식</strong>으로 꾸민 모습이 눈에 띕니다. 거실장을 꽉 채우기보다 식탁이나 책상 위에 크리스마스 포인트를 하나 두고 싶을 때 어울리는 크기예요.
+    </p>
+
+    <blockquote style="background-color:#f0f7ff; border-left:4px solid #6cb2f7; padding:14px 18px; margin:20px 0 30px; font-size:14px; color:#365f8d;">
+      <strong>[제품 사진 2 넣기]</strong> 미니트리 장식을 정리하거나 테이블에 배치한 모습
+    </blockquote>
+
+    <h3 style="font-size:19px; color:#226b5c; border-left:5px solid #4db69c; padding:4px 0 4px 12px; margin:34px 0 14px; background-color:#f1faf7;">
+      옵션 구성은 주문 전에 확인해요
+    </h3>
+    <p style="font-size:16px; line-height:1.9; color:#2b2b2b; margin:0 0 18px;">
+      판매 정보에는 45cm와 60cm 크기, 레드·금색·화이트 계열 옵션이 확인됩니다. 옵션에 따라 크기와 색상, 장식 구성이 달라질 수 있으니 주문 화면에서 선택한 상품을 확인해 주세요.
+    </p>
+    <p style="font-size:16px; line-height:1.9; color:#2b2b2b; background-color:#fcfaf5; border:1px solid #f2e5ce; padding:15px 18px; margin:0 0 24px;">
+      사진에 조명이 보이더라도 <strong style="color:#9a6318;">LED 전구와 건전지가 실제 선택 옵션에 포함되는지는 상세 구성에서 확인</strong>하는 편이 안전합니다. 트리를 둘 자리를 먼저 정하고 받침대까지 포함한 크기를 살펴보면 배치하기 수월해요.
+    </p>
+    <p style="font-size:16px; line-height:1.9; color:#2b2b2b; margin:0 0 24px;">
+      시즌이 지나면 장식이 눌리지 않도록 상자나 보관 봉투에 따로 넣어두면 다음 해에도 꺼내 쓰기 좋습니다.
+    </p>
+
+    <p style="background-color:#fff3ed; border:2px solid #e99a70; padding:17px 20px; margin:16px 0 28px; font-size:16px; line-height:1.8;">
+      <strong style="color:#a9492e;">YGGDRAVA 미니트리 옵션과 구성 확인하기 →</strong><br />
+      <a href="https://link.coupang.com/a/jz97xLy4vA" target="_blank" rel="noopener noreferrer sponsored" style="color:#a9492e; font-weight:700; word-break:break-all;">https://link.coupang.com/a/jz97xLy4vA</a>
+    </p>
+
+    <hr style="border:none; border-top:1px solid #ece3d8; margin:28px 0 18px;" />
+    <p style="font-size:14px; line-height:1.6; color:#444; margin:0;">
+      ※ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    </p>
+  </div>
+
+  <script>
+    const HASHTAGS = "#YGGDRAVA #크리스마스미니트리 #미니트리 #탁상용트리 #크리스마스트리 #크리스마스장식 #연말인테리어 #크리스마스소품";
+    function showToast(id, message) {
+      const el = document.getElementById(id); if (message) el.textContent = message;
+      el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 2200);
+    }
+    async function copyTitle() {
+      const title = document.getElementById("post-title").innerText.trim();
+      try { await navigator.clipboard.writeText(title); }
+      catch (e) { const area=document.createElement("textarea"); area.value=title; document.body.appendChild(area); area.select(); document.execCommand("copy"); area.remove(); }
+      showToast("title-toast");
+    }
+    async function copyTags() {
+      try { await navigator.clipboard.writeText(HASHTAGS); }
+      catch (e) { const area=document.createElement("textarea"); area.value=HASHTAGS; document.body.appendChild(area); area.select(); document.execCommand("copy"); area.remove(); }
+      showToast("body-toast", "해시태그 복사 완료! 태그란에 붙여넣으세요");
+    }
+    async function copyBody() {
+      const node = document.getElementById("post-content");
+      try {
+        if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+          await navigator.clipboard.write([new ClipboardItem({
+            "text/html": new Blob([node.innerHTML], { type: "text/html" }),
+            "text/plain": new Blob([node.innerText], { type: "text/plain" })
+          })]);
+          showToast("body-toast", "서식 있는 본문을 복사했어요. 네이버 글쓰기에서 붙여넣으세요"); return;
+        }
+      } catch (e) { /* Use selection copy as a fallback. */ }
+      const range = document.createRange(); range.selectNodeContents(node);
+      const selection = window.getSelection(); selection.removeAllRanges(); selection.addRange(range);
+      document.execCommand("copy"); selection.removeAllRanges();
+      showToast("body-toast", "본문을 복사했어요. 네이버 글쓰기에서 붙여넣으세요");
+    }
+  </script>
+</body>
+</html>

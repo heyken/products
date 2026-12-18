@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE_CONFIG_PATH = ROOT / "site.json"
 CONTENT_POSTS_DIR = ROOT / "content" / "posts"
 CONTENT_IMAGES_DIR = ROOT / "content" / "images"
+NAVER_TOOLS_DIR = ROOT / "naver-tools"
 DOCS_DIR = ROOT / "docs"
 
 
@@ -764,6 +765,9 @@ def build() -> None:
 
     if CONTENT_IMAGES_DIR.exists():
         shutil.copytree(CONTENT_IMAGES_DIR, assets_dir / "images", dirs_exist_ok=True)
+
+    if NAVER_TOOLS_DIR.exists():
+        shutil.copytree(NAVER_TOOLS_DIR, DOCS_DIR / "tools", dirs_exist_ok=True)
 
     posts: list[dict] = []
     if CONTENT_POSTS_DIR.exists():
